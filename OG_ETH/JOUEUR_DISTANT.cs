@@ -35,4 +35,19 @@ public class JOUEUR_DISTANT
         G = P_Dto.G;
         B = P_Dto.B;
     }
+
+    public void To_DTO(out JOUEUR_DTO P_Dto)
+    {
+        P_Dto.Id = Id;
+        P_Dto.x = x;
+        P_Dto.y = y;
+
+        P_Dto.R = R;
+        P_Dto.G = G;
+        P_Dto.B = B;
+    }
+
+
+
+
 }
