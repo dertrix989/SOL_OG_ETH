@@ -86,7 +86,6 @@ public static class STOCKAGE_JOUEURS
         foreach (var element in Stock_Joueurs)
         {
             element.Value.Affiche_Toi();
-            element.Value.Deplace_Toi();
         }
     }
 

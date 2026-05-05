@@ -1,49 +1,91 @@
 ﻿namespace CREATION_BOTS;
 
 using OG_ETH;
+
 internal class Program
 {
+    static double[] Vx = new double[10];
+    static double[] Vy = new double[10];
 
-        static void Main(string[] args)
+    static List<JOUEUR_DISTANT> Bots = new List<JOUEUR_DISTANT>();
+
+    public static void Deplace_Toi(int index)
+    {
+        Bots[index].x += Vx[index];
+        Bots[index].y += Vy[index];
+
+
+        if (Bots[index].x > 15)
         {
-            Console.WriteLine("BOT DEMARRE");
+            Vx[index] = -Vx[index];
+        }
 
-            GESTION_RESEAU.Initialisation();
+        if (Bots[index].x < -15)
+        {
+            Vx[index] = -Vx[index];
+        }
 
-            Random generateur = new Random();
-            List<JOUEUR_DISTANT> bots = new List<JOUEUR_DISTANT>();
+        if (Bots[index].y > 10)
+        {
+            Vy[index] = -Vy[index];
+        }
 
-            for (int i = 0; i < 10; i++)
-            {
-            bots.Add(new JOUEUR_DISTANT
-            {
-                Id = (ulong)generateur.NextInt64(),
-                x = generateur.Next(-15, 16),
-                y = generateur.Next(-10, 10),
-                R = generateur.NextDouble() % 1,
-                G = generateur.NextDouble() % 1,
-                B = generateur.NextDouble() % 1,
+        if (Bots[index].y < -10)
+        {
+            Vy[index] = -Vy[index];
+        }
 
-            });
+    }
 
-            }
 
-            var vx = generateur.NextDouble();
-            var vy = generateur.NextDouble();
-        
-            while (true)
-            {
-                foreach (var bot in bots)
+    static void Main(string[] args)
+    {
+        GESTION_RESEAU.Initialisation();
+
+        Random Generateur = new Random();
+
+        for(int index = 0; index < 10; index++)
+        {
+            Bots.Add(
+                new JOUEUR_DISTANT()
                 {
-                    bot.To_DTO(out JOUEUR_DTO Joueur_Dto);
 
-                    GESTION_RESEAU.Send(Joueur_Dto);
-           
+                    Id = (ulong)Generateur.NextInt64(),
 
-                Console.WriteLine($"envoyé {bot.Id}");
+                    x = Generateur.Next(-15, 16),
+                    y = Generateur.Next(-10, 11),
+                    R = Generateur.NextDouble(),
+                    G = Generateur.NextDouble(),
+                    B = Generateur.NextDouble()
+
                 }
+                );
+        }
 
+        for (int index = 0; index < 10; index++)
+        {
+            Vx[index] = (Generateur.NextDouble() * 0.3) + 0.05;
+            Vy[index] = (Generateur.NextDouble() * 0.3) + 0.05;
+        }
+
+
+        while (true)
+        {
+            for (int index = 0; index < Bots.Count; index++)
+            {
+                Deplace_Toi(index);
+
+                Bots[index].To_DTO(out JOUEUR_DTO Bot_Dto);
+
+                GESTION_RESEAU.Send(Bot_Dto);
             }
         }
-    
+
+    }
+
+
+
+
+
+
 }
