@@ -19,7 +19,7 @@ internal class Program
             {
                 Id = (ulong)generateur.NextInt64(),
                 x = generateur.Next(-15, 16),
-                y = generateur.Next(-15, 16),
+                y = generateur.Next(-10, 10),
                 R = generateur.NextDouble() % 1,
                 G = generateur.NextDouble() % 1,
                 B = generateur.NextDouble() % 1,
@@ -28,6 +28,9 @@ internal class Program
 
             }
 
+            var vx = generateur.NextDouble();
+            var vy = generateur.NextDouble();
+        
             while (true)
             {
                 foreach (var bot in bots)
@@ -35,11 +38,11 @@ internal class Program
                     bot.To_DTO(out JOUEUR_DTO Joueur_Dto);
 
                     GESTION_RESEAU.Send(Joueur_Dto);
-                    
-                    Console.WriteLine($"envoyé {bot.Id}");
+           
+
+                Console.WriteLine($"envoyé {bot.Id}");
                 }
 
-                Thread.Sleep(100);
             }
         }
     

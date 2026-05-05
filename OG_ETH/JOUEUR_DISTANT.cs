@@ -1,4 +1,5 @@
 using OpenGLDotNet;
+using System;
 
 
 
@@ -14,6 +15,7 @@ public class JOUEUR_DISTANT
     public double G;
     public double B;
 
+
     public int Durre_Vie;
     //---------------------
 
@@ -24,6 +26,38 @@ public class JOUEUR_DISTANT
         GL.Color3d(R, G, B);
         FG.SolidSphere(1, 20, 20);
         GL.PopMatrix();
+    }
+
+    public void Deplace_Toi()
+    {
+        Random generateur = new Random();
+        var vx = generateur.NextDouble() % 0.5;
+        var vy = generateur.NextDouble() % 0.5;
+
+        x += vx;
+        y += vy;
+
+        if (x > 15)
+        {
+            vx = -vx;
+        }
+
+        if (x < -15)
+        {
+            vx = -vx;
+        }
+
+
+        if (y < -10)
+        {
+            vy = -vy;
+        }
+
+        if (y > 10)
+        {
+            vy = -vy;
+        }
+
     }
 
     public void From_Dto(in JOUEUR_DTO P_Dto)

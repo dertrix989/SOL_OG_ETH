@@ -16,8 +16,8 @@ public static class JOUEUR_PRINCIPAL
     static public double G = 0.2;
     static public double B = 0.5;
 
-    static public double Vx = 0.04;
-    static public double Vy = 0.04;
+    static public double Vx = 0.3;
+    static public double Vy = 0.3;
     //--------------------------------------
 
 

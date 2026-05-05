@@ -86,6 +86,7 @@ public static class STOCKAGE_JOUEURS
         foreach (var element in Stock_Joueurs)
         {
             element.Value.Affiche_Toi();
+            element.Value.Deplace_Toi();
         }
     }
 
@@ -159,10 +160,10 @@ partial class Program
 
         if (Je_Me_Deplace)
         {
-
+            
             GESTION_RESEAU.Send(Joueur_Dto);
         }
-
+        
         STOCKAGE_JOUEURS.Affiche_Toi();
 
 
