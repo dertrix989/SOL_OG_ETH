@@ -1,9 +1,10 @@
-using System;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
 using JLV.LibNet.Core;
 using OpenGLDotNet;
 using SharpPcap;
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Reflection;
 
 
 
@@ -86,6 +87,7 @@ public static class STOCKAGE_JOUEURS
         foreach (var element in Stock_Joueurs)
         {
             element.Value.Affiche_Toi();
+            
         }
     }
 
@@ -105,6 +107,44 @@ public static class STOCKAGE_JOUEURS
             Stock_Joueurs[P_Dto.Id] = Le_Joueur;
             
         }
+    }
+
+    static public void Collision()
+    {
+
+        
+
+        double x_principal = JOUEUR_PRINCIPAL.x;
+        double y_principal = JOUEUR_PRINCIPAL.y;
+
+
+
+        double rayon_boules = 1;
+
+
+        foreach (var element in Stock_Joueurs)
+        {
+            Random Generateur = new Random();
+
+            double x_bot = element.Value.x;
+            double y_bot = element.Value.y;
+
+            double distance_x = x_bot - x_principal;
+            double distance_y = y_bot - y_principal;
+
+            double distance_boules = Math.Sqrt(distance_x * distance_x + distance_y * distance_y);
+
+            double distance_Max_Avant_Contact = rayon_boules + rayon_boules;
+
+            if (distance_boules <= distance_Max_Avant_Contact)
+            {
+                element.Value.x = Generateur.Next(-15, 16);
+
+                Console.WriteLine("collision");
+                element.Value.y = Generateur.Next(-10, 11);
+            }
+        }
+
     }
 }
 
@@ -153,6 +193,8 @@ partial class Program
     static void Afficher_Ma_Scene()
     {
         JOUEUR_PRINCIPAL.Affiche_Toi();
+        STOCKAGE_JOUEURS.Collision();
+
 
         bool Je_Me_Deplace = JOUEUR_PRINCIPAL.Deplace_Toi(Vers_Le_Haut, Vers_Le_Bas, Vers_La_Droite, Vers_La_Gauche);
 

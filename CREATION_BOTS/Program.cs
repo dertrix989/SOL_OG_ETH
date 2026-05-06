@@ -39,7 +39,7 @@ internal class Program
 
     }
 
-    public void Collision(int index)
+    public static void Collision(int index)
     {
         double x_principal = JOUEUR_PRINCIPAL.x;
         double y_principal = JOUEUR_PRINCIPAL.y;
@@ -58,7 +58,10 @@ internal class Program
 
         if (distance_boules <= distance_Max_Avant_Contact)
         {
-            Console.WriteLine("colision");
+            Bots[index].x = Generateur.Next(-15, 16);
+
+            Console.WriteLine("collision");
+            Bots[index].y = Generateur.Next(-10, 11);
         }
 
         
@@ -101,6 +104,7 @@ internal class Program
             {
                 Deplace_Toi(index);
 
+                Collision(index);
                 Bots[index].To_DTO(out JOUEUR_DTO Bot_Dto);
 
                 GESTION_RESEAU.Send(Bot_Dto);
