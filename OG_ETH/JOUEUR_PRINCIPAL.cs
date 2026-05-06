@@ -26,7 +26,7 @@ public static class JOUEUR_PRINCIPAL
         GL.PushMatrix();
         GL.Translated(x, y, 0);
         GL.Color3d(R, G, B);
-        FG.SolidSphere(1, 20, 20);
+        FG.SolidSphere(2, 20, 20);
         GL.PopMatrix();
 
     }

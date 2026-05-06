@@ -144,6 +144,7 @@ partial class Program
     }
 
 
+
     //==========================================================
     // Cette fonction est invoquée par le Moteur de manière périodique
     // pour Afficher une Frame.

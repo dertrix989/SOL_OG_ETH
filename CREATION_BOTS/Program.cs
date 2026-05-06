@@ -9,6 +9,8 @@ internal class Program
 
     static List<JOUEUR_DISTANT> Bots = new List<JOUEUR_DISTANT>();
 
+    static Random Generateur = new Random();
+
     public static void Deplace_Toi(int index)
     {
         Bots[index].x += Vx[index];
@@ -37,12 +39,36 @@ internal class Program
 
     }
 
+    public void Collision(int index)
+    {
+        double x_principal = JOUEUR_PRINCIPAL.x;
+        double y_principal = JOUEUR_PRINCIPAL.y;
+
+        double rayon_boules = 1;
+
+        double x_bot = Bots[index].x;
+        double y_bot = Bots[index].y;
+
+        double distance_x = x_bot - x_principal;
+        double distance_y = y_bot - y_principal;
+
+        double distance_boules = Math.Sqrt(distance_x * distance_x + distance_y * distance_y);
+
+        double distance_Max_Avant_Contact = rayon_boules + rayon_boules;
+
+        if (distance_boules <= distance_Max_Avant_Contact)
+        {
+            Console.WriteLine("colision");
+        }
+
+        
+    }
 
     static void Main(string[] args)
     {
         GESTION_RESEAU.Initialisation();
 
-        Random Generateur = new Random();
+       
 
         for(int index = 0; index < 10; index++)
         {
